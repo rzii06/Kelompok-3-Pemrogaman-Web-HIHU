@@ -40,5 +40,13 @@
 
 ---
 
+## 🗄️ Struktur Database (4 Tabel Berelasi)
 
-    ```
+1. **`users`**: Menyimpan data akun pengelola/admin laboratorium.
+2. **`categories`**: Menyimpan data kategori barang (`id`, `name`, `description`).
+3. **`items`**: Menyimpan data barang inventaris (`id`, `category_id`, `item_code`, `name`, `stock`, `condition`) — berelasi _Many-to-One_ ke `categories`.
+4. **`loans`**: Menyimpan data transaksi peminjaman (`id`, `user_id`, `item_id`, `borrower_name`, `borrower_nim`, `borrower_phone`, `quantity`, `loan_date`, `return_date`, `status`) — berelasi _Many-to-One_ ke `users` dan `items`.
+
+---
+
+
