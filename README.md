@@ -54,7 +54,40 @@
 Pastikan **PHP >= 8.2**, **Composer**, **Node.js**, dan **MySQL** (Laragon/XAMPP) sudah terpasang di perangkat Anda:
 
 1. **Clone repositori ini:**
-    ```bash
-    git clone [https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git](https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git)
-    cd Kelompok-3-Pemrogaman-Web-HIHU
-    ```
+   ```bash
+   git clone [https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git](https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git)
+   cd Kelompok-3-Pemrogaman-Web-HIHU
+   ```
+
+2. **Install dependensi PHP & Frontend:**
+   ```bash
+   composer install
+   npm install && npm run build
+   ```
+
+3. **Konfigurasi file environment (`.env`):**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Buka file `.env`, lalu sesuaikan pengaturan database MySQL Anda:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=invenlab
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Buat database & jalankan migrasi beserta data contoh (Seeder):**
+   Buat database kosong bernama `invenlab` di MySQL/HeidiSQL/phpMyAdmin, lalu jalankan:
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+5. **Jalankan server lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Buka browser dan akses **`http://127.0.0.1:8000`**.
