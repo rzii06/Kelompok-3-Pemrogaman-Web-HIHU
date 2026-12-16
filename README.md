@@ -25,7 +25,7 @@
 
 ### 3. Manajemen Inventaris & Peminjaman
 
-![Data Inventaris](public/screenshots/DATA IVENTARIS.jpeg)
+![Data Inventaris](public/screenshots/DATA_IVENTARIS.jpeg)
 
 ---
 
