@@ -1,58 +1,60 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🧪 InvenLab — Sistem Manajemen & Peminjaman Inventaris Lab
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**InvenLab** adalah aplikasi berbasis web yang dibangun menggunakan **Laravel 13** dan **Tailwind CSS** untuk mempermudah pengelolaan inventaris serta pencatatan peminjaman peralatan laboratorium kampus secara terstruktur dan otomatis.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 👥 Anggota Kelompok 3
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **MUHAMMAD RAZI** (240705119)
+- **FAIRUZZAFARISI** (240705083)
+- **AVIN MAULANA** (240705032)
+- **Nama Anggota 4** (NIM)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 📸 Tampilan Aplikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Halaman Login
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+![Halaman Login](public/screenshots/LOGIN.jpeg)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 2. Dashboard Utama
 
-## Agentic Development
+![Dashboard Utama](public/screenshots/DASHBOARD.jpeg)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 3. Manajemen Inventaris & Peminjaman
 
-```bash
-composer require laravel/boost --dev
+![Data Inventaris](public/screenshots/DATA IVENTARIS.jpeg)
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## ✨ Fitur Utama
 
-## Contributing
+- **Autentikasi Pengguna:** Sistem Login, Register, dan Logout menggunakan Laravel Breeze dengan proteksi _middleware_ `auth`.
+- **Dashboard Statistik Real-Time:** Menampilkan ringkasan total jenis barang, total stok tersedia, barang yang sedang dipinjam, barang yang sudah dikembalikan, serta 5 riwayat peminjaman terbaru.
+- **Manajemen Kategori & Barang (CRUD):** Tambah, lihat, ubah, hapus, serta pencarian data inventaris berdasarkan nama atau kode barang beserta status kondisi (_Baik_, _Rusak Ringan_, _Perbaikan_).
+- **Otomatisasi Stok Peminjaman & Pengembalian:**
+    - Stok barang otomatis **berkurang** saat transaksi peminjaman dicatat (dilengkapi validasi agar jumlah pinjam tidak melebihi stok tersedia).
+    - Stok barang otomatis **bertambah kembali** saat tombol _Kembalikan_ diklik pada transaksi peminjaman.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🗄️ Struktur Database (4 Tabel Berelasi)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **`users`**: Menyimpan data akun pengelola/admin laboratorium.
+2. **`categories`**: Menyimpan data kategori barang (`id`, `name`, `description`).
+3. **`items`**: Menyimpan data barang inventaris (`id`, `category_id`, `item_code`, `name`, `stock`, `condition`) — berelasi _Many-to-One_ ke `categories`.
+4. **`loans`**: Menyimpan data transaksi peminjaman (`id`, `user_id`, `item_id`, `borrower_name`, `borrower_nim`, `borrower_phone`, `quantity`, `loan_date`, `return_date`, `status`) — berelasi _Many-to-One_ ke `users` dan `items`.
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🚀 Cara Instalasi & Menjalankan Project di Lokal
 
-## License
+Pastikan **PHP >= 8.2**, **Composer**, **Node.js**, dan **MySQL** (Laragon/XAMPP) sudah terpasang di perangkat Anda:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Clone repositori ini:**
+    ```bash
+    git clone [https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git](https://github.com/rzii06/Kelompok-3-Pemrogaman-Web-HIHU.git)
+    cd Kelompok-3-Pemrogaman-Web-HIHU
+    ```
