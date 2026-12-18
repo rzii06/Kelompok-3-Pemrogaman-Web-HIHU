@@ -9,7 +9,7 @@
 - **MUHAMMAD RAZI** (240705119)
 - **FAIRUZZAFARISI** (240705083)
 - **AVIN MAULANA** (240705032)
-- **Nama Anggota 4** (NIM)
+- **Muhammad Al Sharawi** (240705135)
 
 ---
 
@@ -48,5 +48,3 @@
 4. **`loans`**: Menyimpan data transaksi peminjaman (`id`, `user_id`, `item_id`, `borrower_name`, `borrower_nim`, `borrower_phone`, `quantity`, `loan_date`, `return_date`, `status`) — berelasi _Many-to-One_ ke `users` dan `items`.
 
 ---
-
-
